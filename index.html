@@ -1,589 +1,393 @@
-
 <!DOCTYPE html>
 <html lang="ur" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DrFizzaFrazDietPlan</title>
-    <meta name="description" content="DrFizzaFrazDietPlan - ڈاکٹر فِضّہ فراز کی جانب سے خواتین کے لیے خصوصی اور مفت ڈائٹ پلان">
-    <!-- Open Graph / Social Sharing Meta Tags -->
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="DrFizzaFrazDietPlan | ڈاکٹر فِضّہ فراز (ماہرِ غذائیات)">
-    <meta property="og:site_name" content="DrFizzaFrazDietPlan">
-    <meta property="og:description" content="خواتین کے لیے عمر اور وزن کے مطابق مفت ڈائٹ پلان اور شوگر چیکر۔ اپنا کسٹمائزڈ پلان ابھی بنائیں!">
-    <meta property="og:image" content="https://placehold.co/1200x630/1e40af/ffffff?text=Dr.+Fizza+Fraz+Diet+Plan">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="DrFizzaFrazDietPlan | ڈاکٹر فِضّہ فراز (ماہرِ غذائیات)">
-    <meta name="twitter:description" content="خواتین کے لیے عمر اور وزن کے مطابق مفت ڈائٹ پلان اور شوگر چیکر۔ اپنا کسٹمائزڈ پلان ابھی بنائیں!">
-    <meta name="twitter:image" content="https://placehold.co/1200x630/1e40af/ffffff?text=Dr.+Fizza+Fraz+Diet+Plan">
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Noto Nastaliq Urdu -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet">
-    
-    <style>
-        body {
-            font-family: 'Noto Nastaliq Urdu', serif;
-            line-height: 2.2;
-            background-color: #eff6ff;
-        }
-        html { scroll-behavior: smooth; }
-        .card-hover {
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
-        .card-hover:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 14px rgba(30, 64, 175, 0.1);
-        }
-        .calc-dropdown-panel {
-            transition: all 0.25s ease-in-out;
-        }
-    </style>
-</head>
-<body class="min-h-screen flex flex-col text-slate-800">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ڈاکٹر فِضّہ فراز — ہفتہ وار ڈائٹ پلان</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap');
 
-    <!-- Header (Blue Theme) -->
-    <header class="bg-gradient-to-l from-blue-900 to-sky-700 text-white shadow-md py-4 px-4 text-center">
-        <h1 class="text-xl md:text-2xl font-bold">ڈاکٹر فِضّہ فراز (ماہرِ غذائیات)</h1>
-        <p class="text-[11px] md:text-xs text-blue-100 mt-1">ایم ایس (آنرز) ہیومن نیوٹریشن اینڈ ڈائیٹیٹکس | ایم ایس کلینیکل نیوٹریشن | رجسٹرڈ ڈائیٹیشن (آر-ڈی)</p>
-        <p class="text-sm font-semibold text-amber-300 mt-1">Females کے لیے خصوصی اور مفت ڈائٹ پلان</p>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --accent: #f59e0b;
+      --bg: #f0fdfa;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #4b5563;
+      --border: #ccfbf1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Nastaliq Urdu', 'Segoe UI', Tahoma, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 2;
+      padding: 16px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      padding: 24px 20px;
+      border-radius: 16px;
+      text-align: center;
+      margin-bottom: 20px;
+      box-shadow: 0 6px 18px rgba(15, 118, 110, 0.2);
+    }
+
+    header h1 {
+      font-size: 1.8rem;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      font-size: 0.95rem;
+      opacity: 0.95;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 18px;
+      border: 1px solid var(--border);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    .card h2 {
+      color: var(--primary-dark);
+      font-size: 1.25rem;
+      margin-bottom: 12px;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 6px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      background: #f8fafc;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    button {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    button:hover {
+      background: var(--primary-dark);
+    }
+
+    button.secondary {
+      background: var(--accent);
+      color: #1f2937;
+    }
+
+    .result-box {
+      margin-top: 16px;
+      padding: 14px;
+      background: #ecfdf5;
+      border-right: 4px solid var(--primary);
+      border-radius: 8px;
+      display: none;
+    }
+
+    .advisory-list {
+      padding-right: 20px;
+    }
+
+    .advisory-list li {
+      margin-bottom: 6px;
+    }
+
+    .day-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-right: 5px solid var(--primary);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .day-card h3 {
+      color: var(--primary);
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+    }
+
+    .meal-row {
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+    }
+
+    .day-advice {
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: #fffbeb;
+      border-radius: 8px;
+      border-right: 3px solid var(--accent);
+      font-size: 0.92rem;
+    }
+
+    .disclaimer {
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 14px;
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .card, .day-card {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+      header {
+        background: var(--primary) !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>ڈاکٹر فِضّہ فراز</h1>
+      <p>ایم ایس (آنرز) ہیومن نیوٹریشن اینڈ ڈائیٹیٹکس | ایم ایس کلینیکل نیوٹریشن | رجسٹرڈ ڈائیٹیشن (آر-ڈی)</p>
     </header>
 
-    <!-- Welcome Screen (Landing Page) -->
-    <div id="welcome-screen" class="flex-grow flex items-center justify-center px-4 py-6">
-        <div class="bg-white rounded-3xl shadow-lg border border-blue-100 max-w-lg w-full p-6 md:p-8 text-center space-y-5 overflow-hidden">
-            <!-- Food Groups Photo Grid Banner -->
-            <div class="-mx-6 -mt-6 md:-mx-8 md:-mt-8 mb-2 bg-gradient-to-b from-blue-50 to-sky-50/40 border-b border-blue-100 px-3 pt-4 pb-4">
-                <h3 class="text-xs md:text-sm font-bold text-blue-900 mb-3">🥗 متوازن غذا کے تمام اہم فوڈ گروپس</h3>
-                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-center">
-                    <!-- 1. Fruits -->
-                    <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-red-100 card-hover">
-                        <img src="https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&w=400&q=80" onerror="this.src='https://placehold.co/400x260/fee2e2/991b1b?text=Fresh+Fruits'" alt="تازہ پھل" class="w-full h-24 object-cover">
-                        <div class="p-1.5">
-                            <p class="text-xs font-bold text-red-800">🍎 تازہ پھل</p>
-                            <p class="text-[10px] text-slate-500">سیب، کیلا، مالٹا، امرود، انار</p>
-                        </div>
-                    </div>
-                    <!-- 2. Vegetables -->
-                    <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-emerald-100 card-hover">
-                        <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=400&q=80" onerror="this.src='https://placehold.co/400x260/dcfce7/166534?text=Vegetables'" alt="تازہ سبزیاں" class="w-full h-24 object-cover">
-                        <div class="p-1.5">
-                            <p class="text-xs font-bold text-emerald-800">🥦 تازہ سبزیاں</p>
-                            <p class="text-[10px] text-slate-500">پالک، بروکلی، گاجر، کھیرا، ٹماٹر</p>
-                        </div>
-                    </div>
-                    <!-- 3. Dairy -->
-                    <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-sky-100 card-hover">
-                        <img src="https://images.unsplash.com/photo-1628088062854-d1870b4553da?auto=format&fit=crop&w=400&q=80" onerror="this.src='https://placehold.co/400x260/e0f2fe/075985?text=Dairy+Items'" alt="ڈیری آئٹمز" class="w-full h-24 object-cover">
-                        <div class="p-1.5">
-                            <p class="text-xs font-bold text-sky-800">🥛 دودھ اور ڈیری</p>
-                            <p class="text-[10px] text-slate-500">دودھ، دہی، پنیر، لسی</p>
-                        </div>
-                    </div>
-                    <!-- 4. Protein -->
-                    <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-rose-100 card-hover">
-                        <img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=400&q=80" onerror="this.src='https://placehold.co/400x260/ffe4e6/9f1239?text=Protein'" alt="پروٹین" class="w-full h-24 object-cover">
-                        <div class="p-1.5">
-                            <p class="text-xs font-bold text-rose-800">🥩 پروٹین</p>
-                            <p class="text-[10px] text-slate-500">مرغی، مچھلی، انڈا، گوشت، دالیں</p>
-                        </div>
-                    </div>
-                    <!-- 5. Grains & Carbs -->
-                    <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-orange-100 card-hover">
-                        <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=400&q=80" onerror="this.src='https://placehold.co/400x260/ffedd5/9a3412?text=Whole+Grains'" alt="اناج اور روٹی" class="w-full h-24 object-cover">
-                        <div class="p-1.5">
-                            <p class="text-xs font-bold text-orange-800">🌾 اناج و روٹی</p>
-                            <p class="text-[10px] text-slate-500">گندم، جو، براؤن چاول، دلیہ</p>
-                        </div>
-                    </div>
-                    <!-- 6. Healthy Fats & Nuts -->
-                    <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-yellow-100 card-hover">
-                        <img src="https://images.unsplash.com/photo-1600189020840-e9918c25269d?auto=format&fit=crop&w=400&q=80" onerror="this.src='https://placehold.co/400x260/fef9c3/854d0e?text=Nuts+%26+Seeds'" alt="میوہ جات اور چکنائی" class="w-full h-24 object-cover">
-                        <div class="p-1.5">
-                            <p class="text-xs font-bold text-yellow-800">🥜 میوہ جات و تیل</p>
-                            <p class="text-[10px] text-slate-500">بادام، اخروٹ، زیتون کا تیل، بیج</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="flex flex-wrap justify-center gap-1.5 mt-3 text-[10px] md:text-[11px] font-semibold">
-                    <span class="bg-red-100 text-red-800 px-2.5 py-0.5 rounded-full">🍎 وٹامن سی</span>
-                    <span class="bg-sky-100 text-sky-800 px-2.5 py-0.5 rounded-full">☀️ وٹامن ڈی</span>
-                    <span class="bg-rose-100 text-rose-800 px-2.5 py-0.5 rounded-full">🩸 آئرن</span>
-                    <span class="bg-blue-100 text-blue-800 px-2.5 py-0.5 rounded-full">🦴 کیلشیم</span>
-                    <span class="bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full">💊 وٹامنز</span>
-                    <span class="bg-purple-100 text-purple-800 px-2.5 py-0.5 rounded-full">🧂 منرلز (نمکیات)</span>
-                </div>
-            </div>
-
-            <div>
-                <h2 class="text-2xl font-bold text-blue-800">خوش آمدید!</h2>
-                <p class="text-sm text-slate-600 mt-1">اپنے لیے ماہر غذائیت (Nutritionist) کا تیار کردہ خاص ڈائٹ پلان حاصل کرنے کے لیے نیچے دی گئی معلومات درج کریں</p>
-            </div>
-
-            <!-- Compulsory Age Input -->
-            <div class="text-right space-y-2">
-                <label for="user-age" class="block text-sm font-semibold text-slate-700">
-                    آپ کی عمر (سال میں) <span class="text-xs text-red-600 font-bold">(لازمی / Compulsory *)</span>
-                </label>
-                <input type="number" id="user-age" min="15" max="60" placeholder="مثلاً: 26 (15 سے 60 سال)" class="w-full border-2 border-blue-300 rounded-xl p-3 bg-blue-50/50 focus:outline-none focus:border-blue-600 text-center text-lg">
-            </div>
-
-            <!-- Optional Weight Input -->
-            <div class="text-right space-y-2">
-                <label for="user-weight" class="block text-sm font-semibold text-slate-700">
-                    آپ کا وزن کلوگرام میں <span class="text-xs text-slate-400 font-normal">(اختیاری / Optional)</span>
-                </label>
-                <input type="number" id="user-weight" min="20" max="150" placeholder="مثلاً: 65 (خالی بھی چھوڑ سکتے ہیں)" class="w-full border border-blue-200 rounded-xl p-3 bg-blue-50/50 focus:outline-none focus:border-blue-500 text-center text-lg">
-            </div>
-
-            <button onclick="proceedToApp()" class="w-full bg-blue-700 hover:bg-blue-800 text-white font-bold py-3 rounded-xl shadow-md transition cursor-pointer text-lg">
-                اپنا ڈائٹ پلان بنائیں ⬅️
-            </button>
-            <p class="text-xs text-blue-800 bg-blue-50 border border-blue-200 rounded-xl py-2 px-3">
-                نوٹ: آگے بڑھنے کے لیے <strong>عمر (Age)</strong> درج کرنا لازمی ہے۔ آپ کی عمر اور وزن کے مطابق ہر پلان کی کیلوریز الگ سے تیار کی جاتی ہیں۔
-            </p>
-
-            <!-- Health Calculators Dropdown Directly on Landing Page -->
-            <div class="pt-3 border-t border-blue-100 text-right">
-                <div class="bg-white rounded-2xl border-2 border-blue-200 overflow-hidden shadow-sm">
-                    <button onclick="toggleLandingCalcDropdown()" class="w-full bg-gradient-to-l from-blue-800 to-sky-600 text-white px-4 py-3 text-right flex items-center justify-between gap-2 cursor-pointer hover:from-blue-900 hover:to-sky-700 transition">
-                        <span class="font-bold text-xs md:text-sm leading-relaxed">🧮 خواتین کی صحت سے متعلقہ دیگر انتہائی اہم کیلکولیٹرز</span>
-                        <span id="landing-calc-arrow" class="text-base transition-transform duration-200">▼</span>
-                    </button>
-                    <div id="landing-calc-list" class="hidden divide-y divide-blue-50 max-h-64 overflow-y-auto bg-blue-50/20">
-                        <button onclick="openCalculator('bmi')" class="w-full text-right px-4 py-2 hover:bg-blue-50 flex items-center gap-3 text-xs md:text-sm font-semibold text-slate-700 cursor-pointer transition"><span class="text-base">⚖️</span><span>BMI (باڈی ماس انڈیکس)</span></button>
-                        <button onclick="openCalculator('ibw')" class="w-full text-right px-4 py-2 hover:bg-blue-50 flex items-center gap-3 text-xs md:text-sm font-semibold text-slate-700 cursor-pointer transition"><span class="text-base">🎯</span><span>مثالی وزن (Ideal Weight)</span></button>
-                        <button onclick="openCalculator('water')" class="w-full text-right px-4 py-2 hover:bg-blue-50 flex items-center gap-3 text-xs md:text-sm font-semibold text-slate-700 cursor-pointer transition"><span class="text-base">💧</span><span>روزانہ پانی کی مقدار (Water)</span></button>
-                        <button onclick="openCalculator('bmr')" class="w-full text-right px-4 py-2 hover:bg-blue-50 flex items-center gap-3 text-xs md:text-sm font-semibold text-slate-700 cursor-pointer transition"><span class="text-base">🔥</span><span>BMR (بنیادی کیلوریز)</span></button>
-                        <button onclick="openCalculator('tdee')" class="w-full text-right px-4 py-2 hover:bg-blue-50 flex items-center gap-3 text-xs md:text-sm font-semibold text-slate-700 cursor-pointer transition"><span class="text-base">⚡</span><span>روزانہ درکار کیلوریز (TDEE)</span></button>
-                        <button onclick="openCalculator('macros')" class="w-full text-right px-4 py-2 hover:bg-blue-50 flex items-center gap-3 text-xs md:text-sm font-semibold text-slate-700 cursor-pointer transition"><span class="text-base">🥗</span><span>پروٹین، کاربز اور چکنائی (Macros)</span></button>
-                        <button onclick="openCalculator('bodyfat')" class="w-full text-right px-4 py-2 hover:bg-blue-50 flex items-center gap-3 text-xs md:text-sm font-semibold text-slate-700 cursor-pointer transition"><span class="text-base">📏</span><span>جسم کی چربی (Body Fat %)</span></button>
-                        <button onclick="openCalculator('period')" class="w-full text-right px-4 py-2 hover:bg-blue-50 flex items-center gap-3 text-xs md:text-sm font-semibold text-slate-700 cursor-pointer transition"><span class="text-base">🌸</span><span>ماہواری / اووولیشن ٹریکر</span></button>
-                        <button onclick="openCalculator('pregnancy')" class="w-full text-right px-4 py-2 hover:bg-blue-50 flex items-center gap-3 text-xs md:text-sm font-semibold text-slate-700 cursor-pointer transition"><span class="text-base">🤰</span><span>حمل کی متوقع تاریخ (Due Date)</span></button>
-                        <button onclick="openCalculator('a1c')" class="w-full text-right px-4 py-2 hover:bg-blue-50 flex items-center gap-3 text-xs md:text-sm font-semibold text-slate-700 cursor-pointer transition"><span class="text-base">🩸</span><span>A1C سے شوگر کنورٹر (eAG)</span></button>
-                        <button onclick="openCalculator('heartrate')" class="w-full text-right px-4 py-2 hover:bg-blue-50 flex items-center gap-3 text-xs md:text-sm font-semibold text-slate-700 cursor-pointer transition"><span class="text-base">❤️</span><span>دل کی دھڑکن کی حد (Heart Rate)</span></button>
-                        <button onclick="openCalculator('idealsugar')" class="w-full text-right px-4 py-2 hover:bg-blue-50 flex items-center gap-3 text-xs md:text-sm font-semibold text-slate-700 cursor-pointer transition"><span class="text-base">🧪</span><span>مثالی شوگر (فاسٹنگ و رینڈم)</span></button>
-                        <button onclick="openCalculator('idealbp')" class="w-full text-right px-4 py-2 hover:bg-blue-50 flex items-center gap-3 text-xs md:text-sm font-semibold text-slate-700 cursor-pointer transition"><span class="text-base">💓</span><span>بلڈ پریشر کی حد (اوپر / نیچے)</span></button>
-                    </div>
-                </div>
-            </div>
+    <!-- کیلکولیٹر سیکشن -->
+    <section class="card no-print">
+      <h2>اپنا ہدف اور بنیادی معلومات درج کریں</h2>
+      <div class="form-grid">
+        <div>
+          <label for="age">عمر (سال)</label>
+          <input type="number" id="age" min="10" max="100" value="30">
         </div>
-    </div>
-
-    <!-- Main Container (Hidden until user clicks Proceed) -->
-    <main id="main-app" class="hidden max-w-6xl mx-auto px-4 py-6 flex-grow w-full">
-        <div class="flex flex-col lg:flex-row gap-6 items-start">
-            <!-- Diet Plan Content Section -->
-            <section class="flex-grow w-full space-y-5">
-                <!-- User Summary & Back Button -->
-                <div class="bg-white rounded-3xl shadow-sm border border-blue-200 p-5 flex flex-wrap justify-between items-center gap-3">
-                    <div>
-                        <h2 class="text-xl font-bold text-blue-900">آپ کا ذاتی ڈائٹ پلان تیار ہے! 🎉</h2>
-                        <p id="user-summary-text" class="text-sm text-slate-600 mt-1"></p>
-                    </div>
-                    <button onclick="goBackToWelcome()" class="bg-blue-100 hover:bg-blue-200 text-blue-900 font-bold px-4 py-2 rounded-xl text-sm cursor-pointer transition">
-                        ↩️ عمر/وزن تبدیل کریں
-                    </button>
-                </div>
-
-                <!-- Customized Daily Meal Plan Card -->
-                <div class="bg-white rounded-3xl shadow-sm border border-blue-100 p-5 md:p-6 space-y-4">
-                    <h3 class="text-lg font-bold text-blue-800 border-b border-blue-100 pb-2">📅 متوازن روزانہ کا ڈائٹ چارٹ</h3>
-                    <div id="diet-plan-container" class="space-y-3 text-sm md:text-base">
-                        <!-- Dynamically filled by JS -->
-                    </div>
-                </div>
-            </section>
-
-            <!-- Right/Side Dropdown Panel: Health Calculators Menu -->
-            <aside class="w-full lg:w-80 flex-shrink-0">
-                <div class="bg-white rounded-3xl shadow-sm border border-blue-200 overflow-hidden sticky top-4">
-                    <button onclick="toggleCalcDropdown()" class="w-full bg-gradient-to-l from-blue-800 to-sky-600 text-white p-4 text-right flex items-center justify-between gap-2 cursor-pointer hover:from-blue-900 hover:to-sky-700 transition">
-                        <span class="font-bold text-sm leading-relaxed">🧮 خواتین کی صحت سے متعلقہ دیگر انتہائی اہم کیلکولیٹرز</span>
-                        <span id="calc-dropdown-arrow" class="text-lg transition-transform duration-200">▼</span>
-                    </button>
-                    <div id="calc-dropdown-list" class="calc-dropdown-panel divide-y divide-blue-50 max-h-[65vh] overflow-y-auto">
-                        <button onclick="openCalculator('bmi')" class="w-full text-right px-4 py-2.5 hover:bg-blue-50 flex items-center gap-3 text-sm font-semibold text-slate-700 cursor-pointer transition"><span class="text-lg">⚖️</span><span>BMI (باڈی ماس انڈیکس)</span></button>
-                        <button onclick="openCalculator('ibw')" class="w-full text-right px-4 py-2.5 hover:bg-blue-50 flex items-center gap-3 text-sm font-semibold text-slate-700 cursor-pointer transition"><span class="text-lg">🎯</span><span>مثالی وزن (Ideal Weight)</span></button>
-                        <button onclick="openCalculator('water')" class="w-full text-right px-4 py-2.5 hover:bg-blue-50 flex items-center gap-3 text-sm font-semibold text-slate-700 cursor-pointer transition"><span class="text-lg">💧</span><span>روزانہ پانی کی مقدار (Water)</span></button>
-                        <button onclick="openCalculator('bmr')" class="w-full text-right px-4 py-2.5 hover:bg-blue-50 flex items-center gap-3 text-sm font-semibold text-slate-700 cursor-pointer transition"><span class="text-lg">🔥</span><span>BMR (بنیادی کیلوریز)</span></button>
-                        <button onclick="openCalculator('tdee')" class="w-full text-right px-4 py-2.5 hover:bg-blue-50 flex items-center gap-3 text-sm font-semibold text-slate-700 cursor-pointer transition"><span class="text-lg">⚡</span><span>روزانہ درکار کیلوریز (TDEE)</span></button>
-                        <button onclick="openCalculator('macros')" class="w-full text-right px-4 py-2.5 hover:bg-blue-50 flex items-center gap-3 text-sm font-semibold text-slate-700 cursor-pointer transition"><span class="text-lg">🥗</span><span>پروٹین، کاربز اور چکنائی (Macros)</span></button>
-                        <button onclick="openCalculator('bodyfat')" class="w-full text-right px-4 py-2.5 hover:bg-blue-50 flex items-center gap-3 text-sm font-semibold text-slate-700 cursor-pointer transition"><span class="text-lg">📏</span><span>جسم کی چربی (Body Fat %)</span></button>
-                        <button onclick="openCalculator('period')" class="w-full text-right px-4 py-2.5 hover:bg-blue-50 flex items-center gap-3 text-sm font-semibold text-slate-700 cursor-pointer transition"><span class="text-lg">🌸</span><span>ماہواری / اووولیشن ٹریکر</span></button>
-                        <button onclick="openCalculator('pregnancy')" class="w-full text-right px-4 py-2.5 hover:bg-blue-50 flex items-center gap-3 text-sm font-semibold text-slate-700 cursor-pointer transition"><span class="text-lg">🤰</span><span>حمل کی متوقع تاریخ (Due Date)</span></button>
-                        <button onclick="openCalculator('a1c')" class="w-full text-right px-4 py-2.5 hover:bg-blue-50 flex items-center gap-3 text-sm font-semibold text-slate-700 cursor-pointer transition"><span class="text-lg">🩸</span><span>A1C سے شوگر کنورٹر (eAG)</span></button>
-                        <button onclick="openCalculator('heartrate')" class="w-full text-right px-4 py-2.5 hover:bg-blue-50 flex items-center gap-3 text-sm font-semibold text-slate-700 cursor-pointer transition"><span class="text-lg">❤️</span><span>دل کی دھڑکن کی حد (Heart Rate)</span></button>
-                        <button onclick="openCalculator('idealsugar')" class="w-full text-right px-4 py-2.5 hover:bg-blue-50 flex items-center gap-3 text-sm font-semibold text-slate-700 cursor-pointer transition"><span class="text-lg">🧪</span><span>مثالی شوگر (فاسٹنگ و رینڈم)</span></button>
-                        <button onclick="openCalculator('idealbp')" class="w-full text-right px-4 py-2.5 hover:bg-blue-50 flex items-center gap-3 text-sm font-semibold text-slate-700 cursor-pointer transition"><span class="text-lg">💓</span><span>بلڈ پریشر کی حد (اوپر / نیچے)</span></button>
-                    </div>
-                </div>
-            </aside>
+        <div>
+          <label for="weight">وزن (کلوگرام)</label>
+          <input type="number" id="weight" min="25" max="250" value="70">
         </div>
-    </main>
-
-    <!-- Health Calculator Interactive Modal -->
-    <div id="calculator-modal" class="fixed inset-0 bg-black/60 hidden items-center justify-center z-50 p-3 md:p-6">
-        <div class="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
-            <div class="bg-gradient-to-l from-blue-800 to-sky-600 text-white px-5 py-3.5 flex justify-between items-center">
-                <h3 id="calc-modal-title" class="font-bold text-base md:text-lg flex items-center gap-2">🧮 کیلکولیٹر</h3>
-                <button onclick="closeCalculatorModal()" class="bg-white/20 hover:bg-white/30 text-white px-3 py-1 rounded-lg text-sm font-bold cursor-pointer">بند کریں ✖</button>
-            </div>
-            <div id="calc-modal-body" class="p-5 overflow-y-auto flex-grow space-y-4 text-right text-slate-800"></div>
+        <div>
+          <label for="height">قد (سینٹی میٹر)</label>
+          <input type="number" id="height" min="100" max="230" value="165">
         </div>
-    </div>
-
-    <!-- Custom Modal / Toast Message Box -->
-    <div id="custom-modal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50 p-4">
-        <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl">
-            <div class="text-4xl mb-2">ℹ️</div>
-            <p id="modal-text" class="text-slate-800 font-semibold mb-5"></p>
-            <button onclick="closeModal()" class="bg-blue-700 hover:bg-blue-800 text-white font-bold px-8 py-2 rounded-xl cursor-pointer">ٹھیک ہے</button>
+        <div>
+          <label for="goal">ہدف منتخب کریں</label>
+          <select id="goal">
+            <option value="loss">وزن کم کرنا (Weight Loss)</option>
+            <option value="maintain">وزن برقرار رکھنا (Balanced)</option>
+            <option value="gain">وزن بڑھانا (Weight Gain)</option>
+            <option value="diabetes">ذیابیطس کنٹرول (Diabetes Friendly)</option>
+          </select>
         </div>
-    </div>
+      </div>
+      <div class="btn-row">
+        <button onclick="calculatePlan()">پلان اپ ڈیٹ کریں</button>
+        <button class="secondary" onclick="window.print()">پرنٹ / پی ڈی ایف محفوظ کریں</button>
+      </div>
+      <div id="resultBox" class="result-box"></div>
+    </section>
 
-    <!-- Footer with Social Media Links & Dummy WhatsApp (Blue Theme) -->
-    <footer class="bg-blue-950 text-blue-100 text-center py-5 px-4 text-xs mt-8">
-        <div class="max-w-lg mx-auto mb-4">
-            <p class="text-sm font-bold text-amber-300 mb-3">ڈاکٹر فِضّہ فراز سے رابطہ کریں اور فالو کریں</p>
-            <div class="flex flex-wrap justify-center gap-3">
-                <!-- Facebook -->
-                <a href="https://facebook.com/DrFizzaFraz" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-full text-xs font-semibold shadow transition">
-                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
-                    <span>FB: @DrFizzaFraz</span>
-                </a>
-                <!-- Instagram -->
-                <a href="https://instagram.com/DrFizzaFraz" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 bg-gradient-to-l from-pink-600 to-purple-600 hover:from-pink-700 hover:to-purple-700 text-white px-4 py-2 rounded-full text-xs font-semibold shadow transition">
-                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
-                    <span>Insta: @DrFizzaFraz</span>
-                </a>
-                <!-- TikTok -->
-                <a href="https://tiktok.com/@DrFizzaFraz" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 bg-slate-900 hover:bg-black text-white px-4 py-2 rounded-full text-xs font-semibold shadow border border-slate-700 transition">
-                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
-                    <span>TikTok: @DrFizzaFraz</span>
-                </a>
-                <!-- WhatsApp -->
-                <a href="https://wa.me/923001234567" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-full text-xs font-semibold shadow transition" dir="ltr">
-                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M16.75 13.96c.25.13.41.2.46.3.06.11.04.61-.21 1.18-.2.56-1.24 1.1-1.7 1.12-.46.02-.47.36-2.96-.73-2.49-1.09-3.99-3.75-4.11-3.92-.12-.17-.96-1.38-.92-2.61.05-1.22.69-1.8.95-2.04.24-.26.51-.29.68-.26h.47c.15 0 .36-.06.55.45l.69 1.87c.06.13.1.28.01.44l-.27.41-.39.42c-.12.12-.26.25-.12.5.12.26.62 1.09 1.32 1.78.91.88 1.71 1.17 1.95 1.3.24.14.39.12.54-.04l.81-.94c.19-.25.35-.19.58-.11l1.67.88M12 2a10 10 0 0 1 10 10 10 10 0 0 1-10 10c-1.97 0-3.8-.57-5.35-1.55L2 22l1.55-4.65A9.969 9.969 0 0 1 2 12 10 10 0 0 1 12 2m0 2a8 8 0 0 0-8 8c0 1.72.54 3.31 1.46 4.61L4.5 19.5l2.89-.96A7.95 7.95 0 0 0 12 20a8 8 0 0 0 8-8 8 8 0 0 0-8-8z"/></svg>
-                    <span>+92 300 1234567</span>
-                </a>
-            </div>
+    <!-- عالمی معیار کے مطابق مجموعی ایڈوائزری -->
+    <section class="card">
+      <h2>ڈاکٹر فِضّہ فراز — عالمی معیار (WHO/FAO) کے مطابق مجموعی ایڈوائزری</h2>
+      <ul class="advisory-list">
+        <li><strong>پلیٹ کا توازن (Healthy Plate Rule):</strong> آدھی پلیٹ سبزیاں/سلاد، ایک چوتھائی پروٹین (دالیں، انڈا، مرغی، مچھلی، دہی)، اور ایک چوتھائی پیچیدہ کاربوہائیڈریٹس (چکی کی روٹی، براؤن/ابلا چاول، جو)۔</li>
+        <li><strong>پانی اور ہائیڈریشن:</strong> روزانہ ۸ سے ۱۰ گلاس پانی پئیں؛ چائے اور کافی بغیر اضافی چینی کے۔</li>
+        <li><strong>چربی، نمک اور چینی:</strong> تلے ہوئے کھانوں اور ٹرانس فیٹس سے پرہیز؛ روزانہ نمک ۵ گرام سے کم؛ بیکری اور میٹھے مشروبات محدود رکھیں۔</li>
+        <li><strong>اوقاتِ طعام:</strong> ناشتہ، دوپہر اور رات کے کھانے میں باقاعدگی رکھیں اور سونے سے کم از کم ۲ گھنٹے پہلے ہلکا کھانا کھائیں۔</li>
+      </ul>
+    </section>
+
+    <!-- ہفتہ وار پلان -->
+    <section class="card">
+      <h2 id="planHeading">پیر سے اتوار تک ہفتہ وار ڈائٹ پلان</h2>
+      <div id="weeklyPlan"></div>
+    </section>
+
+    <p class="disclaimer">
+      نوٹ: یہ ایک عمومی رہنمائی پلان ہے۔ حمل، دودھ پلانے، گردے کے امراض، یا شدید الرجی کی صورت میں حتمی تبدیلی ڈاکٹر فِضّہ فراز کے براہِ راست مشورے سے کریں۔
+    </p>
+  </div>
+
+  <script>
+    const basePlan = [
+      {
+        day: "پیر (Monday)",
+        breakfast: "۱ ابلا یا کم تیل کا انڈا، ۱ چکی کی روٹی یا براؤن بریڈ سلائس، بغیر چینی چائے یا سبز چائے۔",
+        midMorning: "۱ سیب یا امرود۔",
+        lunch: "۱ روٹی، دال یا سبزی کا پیالہ، کھیرا اور لیموں والا سلاد۔",
+        evening: "۱ کپ سادہ دہی یا مٹھی بھر بھنے چنے۔",
+        dinner: "گرلڈ/شوربے والی چکن یا مکس سبزی، آدھی سے ۱ روٹی، سلاد۔",
+        advice: "ہفتے کے آغاز میں پورشن سائز پر توجہ دیں؛ کھانے سے پہلے ایک گلاس پانی پینے سے زیادہ کھانے کی عادت کم ہوتی ہے۔"
+      },
+      {
+        day: "منگل (Tuesday)",
+        breakfast: "دلیہ (اوٹس) دودھ یا پانی میں پکا ہوا، اوپر چند بادام اور چیا/السی کے بیج۔",
+        midMorning: "۱ کیلا یا مالٹا۔",
+        lunch: "ابلا/اسٹیمڈ چاول (محدود مقدار)، راجماہ یا لوبیا کا سالن، سلاد۔",
+        evening: "گرین ٹی اور ۲ ہول گرین بسکٹ۔",
+        dinner: "پالک پنیر یا انڈا بھرجی (کم تیل)، ۱ روٹی۔",
+        advice: "آئرن کے جذب کو بہتر بنانے کے لیے دالوں اور سبزیوں کے ساتھ لیموں یا وٹامن سی والا پھل شامل کریں۔"
+      },
+      {
+        day: "بدھ (Wednesday)",
+        breakfast: "بیسن کا چلہ یا ۱ انڈا آملیٹ (سبزیوں کے ساتھ)، ۱ روٹی۔",
+        midMorning: "۱ کپ لسی (چینی/نمک کے بغیر یا بہت کم) یا دودھ۔",
+        lunch: "۱ روٹی، بھنڈی یا توری کا سالن، دہی کا رائتہ۔",
+        evening: "ناشپاتی یا پپیتا۔",
+        dinner: "مچھلی (بیکڈ یا گرلڈ) یا چکن یخنی/شوربہ، سلاد۔",
+        advice: "ہفتے کے وسط میں ہاضمے کو بہتر رکھنے کے لیے فائبر (سبزی، پھل، ثابت اناج) کو مکمل رکھیں۔"
+      },
+      {
+        day: "جمعرات (Thursday)",
+        breakfast: "دہی میں مکس فروٹ اور ۱ چمچ السی کے بیج (فلیکس سیڈز)۔",
+        midMorning: "مٹھی بھر اخروٹ/بادام (بغیر نمک)۔",
+        lunch: "چنے کا پلاؤ/چاول (کم تیل میں)، پودینے اور دھنیے کی چٹنی، سلاد۔",
+        evening: "چائے یا کافی (کم دودھ، بغیر چینی)۔",
+        dinner: "دال مونگ یا مسور، ۱ روٹی، ابلی ہوئی گاجر/بروکولی۔",
+        advice: "سوڈیم کم رکھیں؛ اچار، چٹ پٹے پیکٹ والے مصالحے اور پراسیسڈ اسنیکس سے بچیں۔"
+      },
+      {
+        day: "جمعہ (Friday)",
+        breakfast: "۱ انڈا، ۱ روٹی یا پراٹھا (بہت کم گھی/تیل میں)، دہی۔",
+        midMorning: "انار یا موسمی پھل۔",
+        lunch: "چکن قیمہ یا چکن کورمہ (کم تیل)، ۱ روٹی، سلاد۔",
+        evening: "سبز چائے یا لیموں پانی (بغیر چینی)۔",
+        dinner: "سبزیوں کا سوپ یا یخنی، آدھی روٹی۔",
+        advice: "دوپہر میں ذرا بھرپور کھانا ہو تو رات ہلکی رکھیں تاکہ نیند اور میٹابولزم متاثر نہ ہوں۔"
+      },
+      {
+        day: "ہفتہ (Saturday)",
+        breakfast: "سوجی/دلیہ اپما یا انڈا سینڈوچ (ہول ویٹ بریڈ)، سلاد۔",
+        midMorning: "۱ کپ دہی یا چھاج۔",
+        lunch: "مکس دال، ۱ روٹی، کھیرا/ٹماٹر سلاد۔",
+        evening: "پاپ کارن (گھر کے بنے، کم مکھن/نمک) یا پھل۔",
+        dinner: "گرلڈ چکن ٹکّہ/بوٹی یا ٹوفو، سبزیاں۔",
+        advice: "ویک اینڈ پر کنٹرولڈ ٹریٹ رکھیں—مکمل پرہیز کے بجائے مقدار کم رکھیں تاکہ عادت برقرار رہے۔"
+      },
+      {
+        day: "اتوار (Sunday)",
+        breakfast: "دیر سے ناشتہ (برنچ) میں ۱–۲ انڈے، سبزیاں، ۱ روٹی، چائے۔",
+        midMorning: "ناریل پانی یا تازہ پھل۔",
+        lunch: "فیملی میل کے ساتھ بیلنس پلیٹ (چاول/روٹی کا ایک حصہ + گوشت/دال + بڑا سلاد)۔",
+        evening: "ہربل/سبز چائے۔",
+        dinner: "ہلکا سوپ یا دہی کے ساتھ سبزی۔",
+        advice: "اگلے ہفتے کی تیاری کریں—سبزیاں دھو کر رکھیں اور پانی پینے کا ہدف پورا کریں۔"
+      }
+    ];
+
+    function renderPlan(goalNote) {
+      const container = document.getElementById('weeklyPlan');
+      container.innerHTML = basePlan.map(item => `
+        <div class="day-card">
+          <h3>${item.day}</h3>
+          <div class="meal-row"><strong>ناشتہ:</strong> ${item.breakfast}</div>
+          <div class="meal-row"><strong>درمیان کا اسنیک:</strong> ${item.midMorning}</div>
+          <div class="meal-row"><strong>دوپہر کا کھانا:</strong> ${item.lunch}</div>
+          <div class="meal-row"><strong>شام کا اسنیک:</strong> ${item.evening}</div>
+          <div class="meal-row"><strong>رات کا کھانا:</strong> ${item.dinner}</div>
+          <div class="day-advice"><strong>ڈاکٹر ایڈوائزری:</strong> ${item.advice} ${goalNote}</div>
         </div>
-        <p class="border-t border-blue-900 pt-3">© 2026 DrFizzaFrazDietPlan — ڈاکٹر فِضّہ فراز (ماہرِ غذائیات)۔ یہ ایپ صرف تعلیمی و معلوماتی مقصد کے لیے ہے، کسی بھی طبی فیصلے سے پہلے ڈاکٹر سے مشورہ کریں۔</p>
-    </footer>
+      `).join('');
+    }
 
-    <script>
-        let userProfile = { age: 26, weight: 65, dailyCalories: 1800 };
+    function calculatePlan() {
+      const age = Number(document.getElementById('age').value) || 30;
+      const weight = Number(document.getElementById('weight').value) || 70;
+      const heightCm = Number(document.getElementById('height').value) || 165;
+      const goal = document.getElementById('goal').value;
 
-        function toggleCalcDropdown() {
-            const list = document.getElementById('calc-dropdown-list');
-            const arrow = document.getElementById('calc-dropdown-arrow');
-            list.classList.toggle('hidden');
-            arrow.style.transform = list.classList.contains('hidden') ? 'rotate(90deg)' : 'rotate(0deg)';
-        }
+      const heightM = heightCm / 100;
+      const bmi = (weight / (heightM * heightM)).toFixed(1);
 
-        function toggleLandingCalcDropdown() {
-            const list = document.getElementById('landing-calc-list');
-            const arrow = document.getElementById('landing-calc-arrow');
-            list.classList.toggle('hidden');
-            arrow.style.transform = list.classList.contains('hidden') ? 'rotate(0deg)' : 'rotate(180deg)';
-        }
+      let bmr = (10 * weight) + (6.25 * heightCm) - (5 * age) - 80;
+      let tdee = Math.round(bmr * 1.375);
 
-        function closeCalculatorModal() {
-            const modal = document.getElementById('calculator-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
+      let targetCal = tdee;
+      let goalTitle = "متوازن پلان";
+      let goalNote = "";
 
-        function showCalcResult(html, color = 'blue') {
-            const box = document.getElementById('calc-result-box');
-            const colors = {
-                blue: 'bg-blue-50 border-blue-300 text-blue-900',
-                emerald: 'bg-emerald-50 border-emerald-300 text-emerald-900',
-                amber: 'bg-amber-50 border-amber-300 text-amber-900',
-                red: 'bg-red-50 border-red-300 text-red-900'
-            };
-            box.className = `rounded-2xl p-4 border text-sm font-semibold space-y-1 ${colors[color] || colors.blue}`;
-            box.innerHTML = html;
-            box.classList.remove('hidden');
-        }
+      if (goal === 'loss') {
+        targetCal = Math.max(1200, tdee - 450);
+        goalTitle = "وزن کم کرنے کا پلان";
+        goalNote = "(وزن کم کرنے کے لیے روٹی/چاول کی مقدار آدھی رکھیں اور سلاد بڑھائیں۔)";
+      } else if (goal === 'gain') {
+        targetCal = tdee + 400;
+        goalTitle = "وزن بڑھانے کا پلان";
+        goalNote = "(وزن بڑھانے کے لیے ناشتے اور شام کے اسنیک میں خشک میوہ جات اور دودھ/انڈہ شامل کریں۔)";
+      } else if (goal === 'diabetes') {
+        targetCal = Math.max(1300, tdee - 250);
+        goalTitle = "ذیابیطس کنٹرول پلان";
+        goalNote = "(شوگر کنٹرول کے لیے میٹھے پھل/جوس، سفید آٹا اور چاول محدود رکھیں اور وقت پر کھانا کھائیں۔)";
+      }
 
-        function openCalculator(type) {
-            const titleEl = document.getElementById('calc-modal-title');
-            const bodyEl = document.getElementById('calc-modal-body');
-            const w = userProfile.weight || 60;
-            const a = userProfile.age || 26;
-            const c = userProfile.dailyCalories || 1800;
+      const resultBox = document.getElementById('resultBox');
+      resultBox.style.display = 'block';
+      resultBox.innerHTML = `
+        <strong>آپ کا BMI:</strong> ${bmi} &nbsp;|&nbsp;
+        <strong>تجویز کردہ روزانہ کیلوریز:</strong> تقریباً ${targetCal} کیلوریز &nbsp;|&nbsp;
+        <strong>منتخب ہدف:</strong> ${goalTitle}
+      `;
 
-            const templates = {
-                bmi: {
-                    title: '⚖️ BMI (باڈی ماس انڈیکس) کیلکولیٹر',
-                    html: `<p class="text-xs text-slate-500">اپنا وزن اور قد درج کر کے معلوم کریں کہ آپ کا وزن نارمل ہے یا نہیں۔</p><div><label class="block text-sm font-semibold mb-1">وزن (کلوگرام)</label><input id="c-bmi-w" type="number" value="${w}" class="w-full border border-blue-200 rounded-xl p-2.5 bg-blue-50/40"></div><div><label class="block text-sm font-semibold mb-1">قد (سینٹی میٹر / cm)</label><input id="c-bmi-h" type="number" value="160" class="w-full border border-blue-200 rounded-xl p-2.5 bg-blue-50/40"></div><button onclick="runCalcBMI()" class="w-full bg-blue-700 hover:bg-blue-800 text-white font-bold py-2.5 rounded-xl cursor-pointer">حساب لگائیں</button><div id="calc-result-box" class="hidden"></div>`
-                },
-                ibw: {
-                    title: '🎯 مثالی وزن (Ideal Body Weight)',
-                    html: `<p class="text-xs text-slate-500">اپنے قد کی بنیاد پر صحت مند ترین وزن معلوم کریں (خواتین کے لیے)۔</p><div><label class="block text-sm font-semibold mb-1">قد (سینٹی میٹر / cm)</label><input id="c-ibw-h" type="number" value="160" class="w-full border border-blue-200 rounded-xl p-2.5 bg-blue-50/40"></div><button onclick="runCalcIBW()" class="w-full bg-blue-700 hover:bg-blue-800 text-white font-bold py-2.5 rounded-xl cursor-pointer">حساب لگائیں</button><div id="calc-result-box" class="hidden"></div>`
-                },
-                water: {
-                    title: '💧 روزانہ پانی کی مقدار (Water Intake)',
-                    html: `<p class="text-xs text-slate-500">اپنے وزن اور ورزش کے حساب سے روزانہ درکار پانی جانیں۔</p><div><label class="block text-sm font-semibold mb-1">وزن (کلوگرام)</label><input id="c-water-w" type="number" value="${w}" class="w-full border border-blue-200 rounded-xl p-2.5 bg-blue-50/40"></div><div><label class="block text-sm font-semibold mb-1">روزانہ ورزش کا وقت (منٹ)</label><input id="c-water-e" type="number" value="30" class="w-full border border-blue-200 rounded-xl p-2.5 bg-blue-50/40"></div><button onclick="runCalcWater()" class="w-full bg-sky-600 hover:bg-sky-700 text-white font-bold py-2.5 rounded-xl cursor-pointer">حساب لگائیں</button><div id="calc-result-box" class="hidden"></div>`
-                },
-                bmr: {
-                    title: '🔥 BMR (بنیادی کیلوریز) کیلکولیٹر',
-                    html: `<p class="text-xs text-slate-500">آرام کی حالت میں جسم کو زندہ رہنے کے لیے درکار کم از کم کیلوریز۔</p><div><label class="block text-sm font-semibold mb-1">عمر (سال)</label><input id="c-bmr-a" type="number" value="${a}" class="w-full border border-blue-200 rounded-xl p-2.5 bg-blue-50/40"></div><div><label class="block text-sm font-semibold mb-1">وزن (کلوگرام)</label><input id="c-bmr-w" type="number" value="${w}" class="w-full border border-blue-200 rounded-xl p-2.5 bg-blue-50/40"></div><div><label class="block text-sm font-semibold mb-1">قد (cm)</label><input id="c-bmr-h" type="number" value="160" class="w-full border border-blue-200 rounded-xl p-2.5 bg-blue-50/40"></div><button onclick="runCalcBMR()" class="w-full bg-blue-700 hover:bg-blue-800 text-white font-bold py-2.5 rounded-xl cursor-pointer">حساب لگائیں</button><div id="calc-result-box" class="hidden"></div>`
-                },
-                tdee: {
-                    title: '⚡ روزانہ درکار کیلوریز (TDEE)',
-                    html: `<p class="text-xs text-slate-500">اپنی روزمرہ کی سرگرمی کے حساب سے کل کیلوریز معلوم کریں۔</p><div class="grid grid-cols-3 gap-2"><div><label class="block text-xs font-semibold mb-1">عمر</label><input id="c-tdee-a" type="number" value="${a}" class="w-full border border-blue-200 rounded-xl p-2 bg-blue-50/40"></div><div><label class="block text-xs font-semibold mb-1">وزن (kg)</label><input id="c-tdee-w" type="number" value="${w}" class="w-full border border-blue-200 rounded-xl p-2 bg-blue-50/40"></div><div><label class="block text-xs font-semibold mb-1">قد (cm)</label><input id="c-tdee-h" type="number" value="160" class="w-full border border-blue-200 rounded-xl p-2 bg-blue-50/40"></div></div><div><label class="block text-sm font-semibold mb-1">روزمرہ سرگرمی</label><select id="c-tdee-act" class="w-full border border-blue-200 rounded-xl p-2.5 bg-blue-50/40"><option value="1.2">کم حرکت (بیٹھے رہنے کا کام)</option><option value="1.375" selected>ہلکی ورزش (ہفتے میں 1-3 دن)</option><option value="1.55">درمیانی ورزش (ہفتے میں 3-5 دن)</option><option value="1.725">سخت ورزش یا محنت کا کام</option></select></div><button onclick="runCalcTDEE()" class="w-full bg-blue-700 hover:bg-blue-800 text-white font-bold py-2.5 rounded-xl cursor-pointer">حساب لگائیں</button><div id="calc-result-box" class="hidden"></div>`
-                },
-                macros: {
-                    title: '🥗 پروٹین، کاربز اور چکنائی (Macros)',
-                    html: `<p class="text-xs text-slate-500">اپنے مقصد کے مطابق یومیہ گرام میں خوراک کی تقسیم دیکھیں۔</p><div><label class="block text-sm font-semibold mb-1">روزانہ کا کیلوری ہدف</label><input id="c-mac-cal" type="number" value="${c}" class="w-full border border-blue-200 rounded-xl p-2.5 bg-blue-50/40"></div><div><label class="block text-sm font-semibold mb-1">آپ کا مقصد</label><select id="c-mac-goal" class="w-full border border-blue-200 rounded-xl p-2.5 bg-blue-50/40"><option value="balanced">متوازن صحت (Balanced)</option><option value="loss">وزن کم کرنا (Weight Loss)</option><option value="gain">صحت مند وزن بڑھانا</option></select></div><button onclick="runCalcMacros()" class="w-full bg-blue-700 hover:bg-blue-800 text-white font-bold py-2.5 rounded-xl cursor-pointer">حساب لگائیں</button><div id="calc-result-box" class="hidden"></div>`
-                },
-                bodyfat: {
-                    title: '📏 جسم کی چربی (Body Fat %) - خواتین',
-                    html: `<p class="text-xs text-slate-500">تمام پیمائش سینٹی میٹر (cm) میں درج کریں۔</p><div class="grid grid-cols-2 gap-2"><div><label class="block text-xs font-semibold mb-1">قد (cm)</label><input id="c-bf-h" type="number" value="160" class="w-full border border-blue-200 rounded-xl p-2 bg-blue-50/40"></div><div><label class="block text-xs font-semibold mb-1">گردن (cm)</label><input id="c-bf-n" type="number" value="33" class="w-full border border-blue-200 rounded-xl p-2 bg-blue-50/40"></div><div><label class="block text-xs font-semibold mb-1">کمر (cm)</label><input id="c-bf-w" type="number" value="76" class="w-full border border-blue-200 rounded-xl p-2 bg-blue-50/40"></div><div><label class="block text-xs font-semibold mb-1">کولہے / Hip (cm)</label><input id="c-bf-hip" type="number" value="96" class="w-full border border-blue-200 rounded-xl p-2 bg-blue-50/40"></div></div><button onclick="runCalcBodyFat()" class="w-full bg-blue-700 hover:bg-blue-800 text-white font-bold py-2.5 rounded-xl cursor-pointer">حساب لگائیں</button><div id="calc-result-box" class="hidden"></div>`
-                },
-                period: {
-                    title: '🌸 ماہواری اور اووولیشن ٹریکر',
-                    html: `<p class="text-xs text-slate-500">اگلی ماہواری اور زرخیز دنوں (Ovulation) کا اندازہ لگائیں۔</p><div><label class="block text-sm font-semibold mb-1">پچھلی ماہواری کی پہلی تاریخ</label><input id="c-per-date" type="date" class="w-full border border-blue-200 rounded-xl p-2.5 bg-blue-50/40"></div><div><label class="block text-sm font-semibold mb-1">سائیکل کے اوسط دن</label><input id="c-per-len" type="number" value="28" min="21" max="35" class="w-full border border-blue-200 rounded-xl p-2.5 bg-blue-50/40"></div><button onclick="runCalcPeriod()" class="w-full bg-pink-600 hover:bg-pink-700 text-white font-bold py-2.5 rounded-xl cursor-pointer">تاریخیں دیکھیں</button><div id="calc-result-box" class="hidden"></div>`
-                },
-                pregnancy: {
-                    title: '🤰 حمل کی متوقع تاریخ (Due Date)',
-                    html: `<p class="text-xs text-slate-500">آخری ماہواری کے پہلے دن کے حساب سے بچے کی پیدائش کی متوقع تاریخ۔</p><div><label class="block text-sm font-semibold mb-1">آخری ماہواری کا پہلا دن (LMP)</label><input id="c-preg-date" type="date" class="w-full border border-blue-200 rounded-xl p-2.5 bg-blue-50/40"></div><button onclick="runCalcPregnancy()" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-2.5 rounded-xl cursor-pointer">متوقع تاریخ نکالیں</button><div id="calc-result-box" class="hidden"></div>`
-                },
-                a1c: {
-                    title: '🩸 A1C سے اوسط شوگر کنورٹر (eAG)',
-                    html: `<p class="text-xs text-slate-500">اپنے HbA1c ٹیسٹ کے فیصد کو روزانہ والی اوسط شوگر (mg/dL) میں بدلیں۔</p><div><label class="block text-sm font-semibold mb-1">HbA1c فیصد (مثلاً 6.2)</label><input id="c-a1c-val" type="number" step="0.1" value="5.7" class="w-full border border-blue-200 rounded-xl p-2.5 bg-blue-50/40"></div><button onclick="runCalcA1C()" class="w-full bg-rose-600 hover:bg-rose-700 text-white font-bold py-2.5 rounded-xl cursor-pointer">کنورٹ کریں</button><div id="calc-result-box" class="hidden"></div>`
-                },
-                heartrate: {
-                    title: '❤️ دل کی دھڑکن کی حد (Target Heart Rate)',
-                    html: `<p class="text-xs text-slate-500">ورزش یا چہل قدمی کے دوران محفوظ دھڑکن کی حد جانیں۔</p><div><label class="block text-sm font-semibold mb-1">آپ کی عمر (سال)</label><input id="c-hr-a" type="number" value="${a}" class="w-full border border-blue-200 rounded-xl p-2.5 bg-blue-50/40"></div><button onclick="runCalcHR()" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-2.5 rounded-xl cursor-pointer">حساب لگائیں</button><div id="calc-result-box" class="hidden"></div>`
-                },
-                idealsugar: {
-                    title: '🧪 مثالی شوگر لیول (فاسٹنگ و رینڈم)',
-                    html: `<p class="text-xs text-slate-500">اپنی عمر اور وزن کے حساب سے فاسٹنگ اور رینڈم شوگر کی مثالی حد جانیں۔</p><div class="grid grid-cols-2 gap-2"><div><label class="block text-xs font-semibold mb-1">عمر (سال)</label><input id="c-is-a" type="number" value="${a}" class="w-full border border-blue-200 rounded-xl p-2 bg-blue-50/40"></div><div><label class="block text-xs font-semibold mb-1">وزن (کلوگرام)</label><input id="c-is-w" type="number" value="${w}" class="w-full border border-blue-200 rounded-xl p-2 bg-blue-50/40"></div></div><button onclick="runCalcIdealSugar()" class="w-full bg-blue-700 hover:bg-blue-800 text-white font-bold py-2.5 rounded-xl cursor-pointer">حد معلوم کریں</button><div id="calc-result-box" class="hidden"></div>`
-                },
-                idealbp: {
-                    title: '💓 بلڈ پریشر کی حد (اوپر / نیچے)',
-                    html: `<p class="text-xs text-slate-500">عمر اور وزن کے لحاظ سے نارمل سسٹولک (اوپر) اور ڈائیسٹولک (نیچے) بلڈ پریشر کی حد دیکھیں۔</p><div class="grid grid-cols-2 gap-2"><div><label class="block text-xs font-semibold mb-1">عمر (سال)</label><input id="c-bp-a" type="number" value="${a}" class="w-full border border-blue-200 rounded-xl p-2 bg-blue-50/40"></div><div><label class="block text-xs font-semibold mb-1">وزن (کلوگرام)</label><input id="c-bp-w" type="number" value="${w}" class="w-full border border-blue-200 rounded-xl p-2 bg-blue-50/40"></div></div><button onclick="runCalcIdealBP()" class="w-full bg-rose-600 hover:bg-rose-700 text-white font-bold py-2.5 rounded-xl cursor-pointer">حد معلوم کریں</button><div id="calc-result-box" class="hidden"></div>`
-                }
-            };
+      document.getElementById('planHeading').textContent = `پیر سے اتوار تک ہفتہ وار ڈائٹ پلان — ${goalTitle}`;
+      renderPlan(goalNote);
+    }
 
-            const selected = templates[type];
-            if (!selected) return;
-            titleEl.innerText = selected.title;
-            bodyEl.innerHTML = selected.html;
-
-            const modal = document.getElementById('calculator-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function runCalcBMI() {
-            const w = parseFloat(document.getElementById('c-bmi-w').value);
-            const hCm = parseFloat(document.getElementById('c-bmi-h').value);
-            if (!w || !hCm) return;
-            const hM = hCm / 100;
-            const bmi = (w / (hM * hM)).toFixed(1);
-            let status = 'نارمل وزن', col = 'emerald';
-            if (bmi < 18.5) { status = 'کم وزن (Underweight)'; col = 'amber'; }
-            else if (bmi >= 25 && bmi < 30) { status = 'زیادہ وزن (Overweight)'; col = 'amber'; }
-            else if (bmi >= 30) { status = 'موٹاپا (Obese)'; col = 'red'; }
-            showCalcResult(`<p>آپ کا BMI: <span class="text-lg font-bold">${bmi}</span></p><p>نتیجہ: ${status}</p>`, col);
-        }
-
-        function runCalcIBW() {
-            const hCm = parseFloat(document.getElementById('c-ibw-h').value);
-            if (!hCm) return;
-            const hIn = hCm / 2.54;
-            const ideal = Math.max(40, (45.5 + 2.3 * (hIn - 60))).toFixed(1);
-            showCalcResult(`<p>خواتین کے لیے مثالی وزن: <span class="text-lg font-bold">${ideal} کلوگرام</span></p><p class="text-xs">صحت مند رینج: ${(ideal * 0.92).toFixed(0)} سے ${(ideal * 1.08).toFixed(0)} کلوگرام</p>`, 'blue');
-        }
-
-        function runCalcWater() {
-            const w = parseFloat(document.getElementById('c-water-w').value);
-            const ex = parseFloat(document.getElementById('c-water-e').value) || 0;
-            if (!w) return;
-            const liters = ((w * 0.033) + (ex / 30) * 0.35).toFixed(1);
-            const glasses = Math.round(liters * 4);
-            showCalcResult(`<p>روزانہ پانی کی ضرورت: <span class="text-lg font-bold">${liters} لیٹر</span></p><p>تقریباً <strong>${glasses} گلاس</strong> پانی روزانہ پئیں۔</p>`, 'blue');
-        }
-
-        function runCalcBMR() {
-            const a = parseFloat(document.getElementById('c-bmr-a').value);
-            const w = parseFloat(document.getElementById('c-bmr-w').value);
-            const h = parseFloat(document.getElementById('c-bmr-h').value);
-            if (!a || !w || !h) return;
-            const bmr = Math.round((10 * w) + (6.25 * h) - (5 * a) - 161);
-            showCalcResult(`<p>آپ کا BMR: <span class="text-lg font-bold">${bmr} کیلوریز/دن</span></p><p class="text-xs">یہ آرام کی حالت میں جسم کی کم از کم ضرورت ہے۔</p>`, 'blue');
-        }
-
-        function runCalcTDEE() {
-            const a = parseFloat(document.getElementById('c-tdee-a').value);
-            const w = parseFloat(document.getElementById('c-tdee-w').value);
-            const h = parseFloat(document.getElementById('c-tdee-h').value);
-            const act = parseFloat(document.getElementById('c-tdee-act').value);
-            if (!a || !w || !h) return;
-            const bmr = (10 * w) + (6.25 * h) - (5 * a) - 161;
-            const tdee = Math.round(bmr * act);
-            showCalcResult(`<p>وزن برقرار رکھنے کے لیے: <strong>${tdee} کیلوریز</strong></p><p>وزن کم کرنے کے لیے: <strong>${Math.max(1200, tdee - 450)} کیلوریز</strong></p><p>وزن بڑھانے کے لیے: <strong>${tdee + 350} کیلوریز</strong></p>`, 'blue');
-        }
-
-        function runCalcMacros() {
-            const cal = parseFloat(document.getElementById('c-mac-cal').value);
-            const goal = document.getElementById('c-mac-goal').value;
-            if (!cal) return;
-            let pR = 0.25, cR = 0.50, fR = 0.25;
-            if (goal === 'loss') { pR = 0.30; cR = 0.40; fR = 0.30; }
-            else if (goal === 'gain') { pR = 0.25; cR = 0.55; fR = 0.20; }
-            showCalcResult(`<p>🥩 پروٹین: <strong>${Math.round((cal * pR) / 4)} گرام</strong></p><p>🌾 کاربوہائیڈریٹس: <strong>${Math.round((cal * cR) / 4)} گرام</strong></p><p>🥑 صحت مند چکنائی: <strong>${Math.round((cal * fR) / 9)} گرام</strong></p>`, 'blue');
-        }
-
-        function runCalcBodyFat() {
-            const h = parseFloat(document.getElementById('c-bf-h').value);
-            const n = parseFloat(document.getElementById('c-bf-n').value);
-            const w = parseFloat(document.getElementById('c-bf-w').value);
-            const hip = parseFloat(document.getElementById('c-bf-hip').value);
-            if (!h || !n || !w || !hip || (w + hip - n) <= 0) return;
-            const bf = (163.205 * Math.log10(w + hip - n) - 97.684 * Math.log10(h) - 78.387).toFixed(1);
-            showCalcResult(`<p>جسم میں چربی کا اندازہ: <span class="text-lg font-bold">${Math.max(5, bf)}%</span></p><p class="text-xs">خواتین کے لیے عام صحت مند حد عموماً 21% سے 33% ہوتی ہے۔</p>`, 'blue');
-        }
-
-        function runCalcPeriod() {
-            const dStr = document.getElementById('c-per-date').value;
-            const len = parseInt(document.getElementById('c-per-len').value) || 28;
-            if (!dStr) return;
-            const start = new Date(dStr);
-            const nextP = new Date(start); nextP.setDate(start.getDate() + len);
-            const ovu = new Date(nextP); ovu.setDate(nextP.getDate() - 14);
-            showCalcResult(`<p>اگلی متوقع ماہواری: <strong>${nextP.toLocaleDateString('ur-PK')}</strong></p><p>متوقع اووولیشن (زرخیز دن): <strong>${ovu.toLocaleDateString('ur-PK')}</strong></p>`, 'amber');
-        }
-
-        function runCalcPregnancy() {
-            const dStr = document.getElementById('c-preg-date').value;
-            if (!dStr) return;
-            const lmp = new Date(dStr);
-            const due = new Date(lmp); due.setDate(lmp.getDate() + 280);
-            showCalcResult(`<p>پیدائش کی متوقع تاریخ (Due Date): <span class="text-lg font-bold">${due.toLocaleDateString('ur-PK')}</span></p><p class="text-xs">مستند معلومات کے لیے اپنی لیڈی ڈاکٹر سے مشورہ کریں۔</p>`, 'blue');
-        }
-
-        function runCalcA1C() {
-            const a1c = parseFloat(document.getElementById('c-a1c-val').value);
-            if (!a1c) return;
-            const eag = Math.round((28.7 * a1c) - 46.7);
-            showCalcResult(`<p>اوسط شوگر (eAG): <span class="text-lg font-bold">${eag} mg/dL</span></p><p class="text-xs">5.7% سے کم نارمل، 5.7%–6.4% پری ذیابیطس، 6.5%+ ذیابیطس۔</p>`, a1c < 5.7 ? 'emerald' : (a1c < 6.5 ? 'amber' : 'red'));
-        }
-
-        function runCalcHR() {
-            const a = parseFloat(document.getElementById('c-hr-a').value);
-            if (!a) return;
-            const maxHR = Math.round(220 - a);
-            const minZone = Math.round(maxHR * 0.5);
-            const maxZone = Math.round(maxHR * 0.85);
-            showCalcResult(`<p>زیادہ سے زیادہ دھڑکن: <strong>${maxHR} bpm</strong></p><p>ورزش کے دوران بہترین حد: <strong>${minZone} سے ${maxZone} bpm</strong></p>`, 'red');
-        }
-
-        function runCalcIdealSugar() {
-            const a = parseFloat(document.getElementById('c-is-a').value);
-            const w = parseFloat(document.getElementById('c-is-w').value);
-            if (!a || !w) return;
-            let fLow = 70, fHigh = 99, rLow = 90, rHigh = 139;
-            let note = 'یہ ایک عام صحت مند خاتون کے لیے معیاری (WHO/ADA) حد ہے۔';
-            if (a >= 50) { fHigh = 105; rHigh = 145; note = '50 سال یا اس سے زائد عمر میں باقاعدہ چیک اپ اور فائبر والی غذا انتہائی مفید ہے۔'; }
-            if (w >= 75) { note += ' وزن زیادہ ہونے کی صورت میں چینی، میدے اور چاول کی مقدار کم رکھیں۔'; }
-            showCalcResult(`<p>🌅 <strong>فاسٹنگ (خالی پیٹ) مثالی حد:</strong> ${fLow} سے ${fHigh} mg/dL</p><p>🍽️ <strong>رینڈم (کھانے کے 2 گھنٹے بعد) حد:</strong> ${rLow} سے ${rHigh} mg/dL</p><p class="text-xs mt-1">${note}</p>`, 'blue');
-        }
-
-        function runCalcIdealBP() {
-            const a = parseFloat(document.getElementById('c-bp-a').value);
-            const w = parseFloat(document.getElementById('c-bp-w').value);
-            if (!a || !w) return;
-            let sysLow = 90, sysHigh = 120, diaLow = 60, diaHigh = 80;
-            let note = '120/80 mmHg سے نیچے بلڈ پریشر بہترین شمار ہوتا ہے۔';
-            if (a >= 40 && a < 60) { sysLow = 100; sysHigh = 125; diaLow = 65; diaHigh = 82; note = 'درمیانی عمر میں نمک کا استعمال کم اور روزانہ چہل قدمی لازمی رکھیں۔'; }
-            else if (a >= 60) { sysLow = 105; sysHigh = 130; diaLow = 65; diaHigh = 85; note = '60 سال کے بعد بلڈ پریشر کی باقاعدہ نگرانی اور ڈاکٹر کا مشورہ ضروری ہے۔'; }
-            if (w >= 75) { note += ' وزن میں کمی لانے سے بلڈ پریشر قدرتی طور پر بہتر ہوتا ہے۔'; }
-            showCalcResult(`<p>⬆️ <strong>اوپر کی حد (Systolic):</strong> ${sysLow} سے ${sysHigh} mmHg</p><p>⬇️ <strong>نیچے کی حد (Diastolic):</strong> ${diaLow} سے ${diaHigh} mmHg</p><p class="text-xs mt-1">${note}</p>`, 'blue');
-        }
-
-        function proceedToApp() {
-            const ageVal = document.getElementById('user-age').value.trim();
-            const weightVal = document.getElementById('user-weight').value.trim();
-            if (ageVal === '' || isNaN(ageVal) || Number(ageVal) < 15 || Number(ageVal) > 60) {
-                showMessage('براہ کرم آگے بڑھنے کے لیے اپنی درست عمر (15 سے 60 سال کے درمیان) درج کریں۔');
-                document.getElementById('user-age').focus();
-                return;
-            }
-            const age = Number(ageVal);
-            const weight = (weightVal !== '' && !isNaN(weightVal) && Number(weightVal) >= 20) ? Number(weightVal) : 60;
-            userProfile.age = age;
-            userProfile.weight = weight;
-
-            // Calculate estimated daily calories for females
-            const bmr = (10 * weight) + (6.25 * 160) - (5 * age) - 161;
-            const dailyCals = Math.max(1200, Math.round(bmr * 1.375));
-            userProfile.dailyCalories = dailyCals;
-
-            // Update summary text
-            document.getElementById('user-summary-text').innerHTML =
-                `عمر: <strong>${age} سال</strong> | وزن: <strong>${weight} کلوگرام</strong> | روزانہ کی متوقع کیلوریز: <strong class="text-blue-700">${dailyCals} kcal</strong>`;
-
-            // Render customized Urdu diet plan
-            const planHTML = `
-                <div class="bg-blue-50 border border-blue-100 rounded-2xl p-4">
-                    <h4 class="font-bold text-blue-900">🌅 ناشتہ (صبح 8 تا 9 بجے)</h4>
-                    <p class="text-slate-700 mt-1">1 اُبلا ہوا انڈا یا آملیٹ + 1 چپاتی (چکی کے آٹے کی) یا 1 کپ جو کا دلیہ + 1 کپ بغیر چینی کی چائے/دودھ پتی۔</p>
-                </div>
-                <div class="bg-emerald-50 border border-emerald-100 rounded-2xl p-4">
-                    <h4 class="font-bold text-emerald-900">🍎 درمیانہ اسنیک (صبح 11 بجے)</h4>
-                    <p class="text-slate-700 mt-1">1 موسمی پھل (سیب، امرود یا مالٹا) + 5 سے 7 بھیگے ہوئے بادام اور 1 گلاس پانی۔</p>
-                </div>
-                <div class="bg-amber-50 border border-amber-100 rounded-2xl p-4">
-                    <h4 class="font-bold text-amber-900">🍽️ دوپہر کا کھانا (دوپہر 1 تا 2 بجے)</h4>
-                    <p class="text-slate-700 mt-1">1 درمیانی چپاتی یا 1 پلیٹ براؤن چاول + 1 پیالی دال یا سبزی/مرغی کا سالن (کم تیل میں) + تازہ سلاد اور آدھی پیالی دہی۔</p>
-                </div>
-                <div class="bg-sky-50 border border-sky-100 rounded-2xl p-4">
-                    <h4 class="font-bold text-sky-900">☕ شام کی چائے (شام 5 بجے)</h4>
-                    <p class="text-slate-700 mt-1">1 کپ سبز چائے (گرین ٹی) یا پھیکی چائے + 1 مٹھی بھنے ہوئے چنے یا مکھانے۔</p>
-                </div>
-                <div class="bg-rose-50 border border-rose-100 rounded-2xl p-4">
-                    <h4 class="font-bold text-rose-900">🌙 رات کا کھانا (رات 7:30 تا 8:30 بجے)</h4>
-                    <p class="text-slate-700 mt-1">گرلڈ یا ابلی ہوئی مرغی/مچھلی کا ایک ٹکڑا یا دال کا سوپ + 1 چھوٹی روٹی یا اُبلی ہوئی سبزیاں۔</p>
-                </div>
-                <div class="bg-purple-50 border border-purple-100 rounded-2xl p-4 text-xs md:text-sm text-purple-900">
-                    <strong>💧 ڈاکٹر فِضّہ فراز کا اہم مشورہ:</strong> روزانہ کم از کم <strong>8 سے 10 گلاس پانی</strong> پئیں اور کھانے کے بعد 15 سے 20 منٹ ہلکی چہل قدمی ضرور کریں۔
-                </div>
-            `;
-            document.getElementById('diet-plan-container').innerHTML = planHTML;
-
-            document.getElementById('welcome-screen').classList.add('hidden');
-            document.getElementById('main-app').classList.remove('hidden');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        function goBackToWelcome() {
-            document.getElementById('main-app').classList.add('hidden');
-            document.getElementById('welcome-screen').classList.remove('hidden');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        function showMessage(text) {
-            document.getElementById('modal-text').innerText = text;
-            const modal = document.getElementById('custom-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function closeModal() {
-            const modal = document.getElementById('custom-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-    </script>
+    // صفحہ کھلنے پر ڈیفالٹ پلان دکھائیں
+    renderPlan("");
+  </script>
 </body>
 </html>
